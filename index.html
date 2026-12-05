@@ -1,1 +1,124 @@
-Index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<style>
+body { margin:0; background:#080808; }
+</style>
+</head>
+<body>
+<a-scene background="color: #101010"
+         webxr="optionalFeatures: local-floor">
+
+<a-entity position="0 1.6 0">
+  <a-camera></a-camera>
+</a-entity>
+
+<a-entity laser-controls="hand: right"
+          raycaster="objects: .clickable"
+          line="color: red"></a-entity>
+<a-entity laser-controls="hand: left"
+          raycaster="objects: .clickable"
+          line="color: red"></a-entity>
+
+<a-entity position="0 1.6 -2">
+
+  <a-plane width="2.3" height="1.65"
+    color="#080808"
+    material="shader: standard; metalness: 0.3; roughness: 0.5"
+    position="0 0 0"></a-plane>
+
+  <a-plane width="2.34" height="1.69"
+    color="#ff1010" position="0 0 -0.015"></a-plane>
+  <a-plane width="2.3" height="1.65"
+    color="#080808" position="0 0 0"></a-plane>
+
+  <a-text value="APEPOINT VR MENU"
+    position="-1.02 0.67 0.03"
+    color="#ff2020" width="4"></a-text>
+
+  <a-text value="QUEST 3S EDITION"
+    position="-1.02 0.52 0.03"
+    color="white" width="3"></a-text>
+
+  <a-text value="COMBAT"
+    position="-0.95 0.29 0.03"
+    color="#ff3030" width="3"></a-text>
+
+  <a-entity id="toggle1" class="clickable"
+    position="0 0.08 0.04">
+    <a-plane width="1.9" height="0.22"
+      color="#260707"></a-plane>
+    <a-text value="AIMBOT  [OFF]"
+      id="aim" position="-0.85 -0.035 0.02"
+      color="white" width="3"></a-text>
+  </a-entity>
+
+  <a-entity id="toggle2" class="clickable"
+    position="0 -0.19 0.04">
+    <a-plane width="1.9" height="0.22"
+      color="#260707"></a-plane>
+    <a-text value="ESP  [OFF]"
+      id="esp" position="-0.85 -0.035 0.02"
+      color="white" width="3"></a-text>
+  </a-entity>
+
+  <a-entity id="toggle3" class="clickable"
+    position="0 -0.46 0.04">
+    <a-plane width="1.9" height="0.22"
+      color="#260707"></a-plane>
+    <a-text value="NO RECOIL  [OFF]"
+      id="recoil" position="-0.85 -0.035 0.02"
+      color="white" width="3"></a-text>
+  </a-entity>
+
+  <a-entity id="toggle4" class="clickable"
+    position="0 -0.73 0.04">
+    <a-plane width="1.9" height="0.22"
+      color="#260707"></a-plane>
+    <a-text value="INFINITE AMMO  [OFF]"
+      id="ammo" position="-0.85 -0.035 0.02"
+      color="white" width="3"></a-text>
+  </a-entity>
+
+  <a-text value="VR MENU DEMO"
+    position="-0.35 -0.94 0.03"
+    color="#ff3030" width="2"></a-text>
+
+</a-entity>
+
+<script>
+const settings = {
+  toggle1: false,
+  toggle2: false,
+  toggle3: false,
+  toggle4: false
+};
+
+const labels = {
+  toggle1: "aim",
+  toggle2: "esp",
+  toggle3: "recoil",
+  toggle4: "ammo"
+};
+
+Object.keys(settings).forEach(id => {
+  document.getElementById(id).addEventListener("click", () => {
+    settings[id] = !settings[id];
+    const label = document.getElementById(labels[id]);
+    const name = label.getAttribute("value").split("  [")[0];
+    label.setAttribute("value",
+      name + (settings[id] ? "  [ON]" : "  [OFF]"));
+    label.setAttribute("color",
+      settings[id] ? "#ff3030" : "white");
+  });
+});
+</script>
+
+</a-scene>
+</body>
+</html>
+
